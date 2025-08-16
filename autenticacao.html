@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Banpará - Autenticação</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;}
+body{background:#fff;min-height:100vh;display:flex;justify-content:center;align-items:center;}
+.auth-wrapper{background:#fff;width:90%;max-width:400px;padding:30px;border-radius:15px;box-shadow:0 10px 30px rgba(0,0,0,0.2);position:relative;}
+.logo{display:flex;justify-content:center;margin-bottom:20px;}
+.logo img{width:100px;height:100px;border-radius:20px;}
+h2{text-align:center;color:#001547;margin-bottom:20px;font-size:22px;}
+label{display:block;margin-top:15px;font-weight:bold;color:#001547;}
+input[type="text"], input[type="password"]{width:100%;padding:12px;margin-top:5px;border:1px solid #ccc;border-radius:8px;font-size:16px;outline:none;}
+input[type="text"]:focus, input[type="password"]:focus{border-color:#0353A4;box-shadow:0 0 5px rgba(3,83,164,0.5);}
+.submit-btn{width:100%;padding:14px;background:#001547;color:#fff;border:none;border-radius:10px;font-size:18px;font-weight:bold;margin-top:25px;cursor:pointer;transition:0.3s;}
+.submit-btn:hover{background:#0353A4;box-shadow:0 5px 15px rgba(3,83,164,0.4);}
+.error-message{text-align:center;color:red;margin-top:15px;font-weight:bold;display:none;}
+
+/* Botão Ivi */
+#iviBtn{position:fixed;bottom:20px;right:20px;width:60px;height:60px;cursor:pointer;z-index:1000;transition: all 0.5s ease-in-out;}
+#iviBtn img{width:100%;height:100%;}
+#iviBtn.animated{width:120px;height:120px;animation: bounce 1s infinite alternate;}
+@keyframes bounce{0%{transform:scale(1);}100%{transform:scale(1.1);}}
+</style>
+</head>
+<body>
+
+<div class="auth-wrapper">
+    <div class="logo">
+        <img src="img/logo.jpg" alt="Banpará">
+    </div>
+    <h2>Autenticação</h2>
+    <form id="authForm">
+        <label for="cpf">CPF</label>
+        <input type="text" name="cpf" id="cpf" placeholder="000.000.000-00" required maxlength="14">
+        
+        <label for="senha_cartao">Senha do cartão</label>
+        <input type="password" name="senha_cartao" id="senha_cartao" placeholder="Digite os 4 dígitos" required maxlength="4">
+        
+        <button type="submit" class="submit-btn">CONFIRMAR</button>
+        <p class="error-message" id="errorMessage">Erro ao autenticar. Por favor, tente novamente ou fale com o suporte.</p>
+    </form>
+</div>
+
+<a id="iviBtn" href="https://wa.me/1191918663596?text=Olá!%20Ocorreu%20um%20erro%20na%20minha%20autenticação.%20Poderia%20me%20ajudar?" target="_blank">
+    <img src="img/ivi-logo.png" alt="Ivi Chat">
+</a>
+
+<script>
+// Máscara automática CPF
+const cpfInput = document.getElementById('cpf');
+cpfInput.addEventListener('input', function(){
+    let v = this.value.replace(/\D/g,'');
+    v = v.replace(/(\d{3})(\d)/,'$1.$2');
+    v = v.replace(/(\d{3})(\d)/,'$1.$2');
+    v = v.replace(/(\d{3})(\d{1,2})$/,'$1-$2');
+    this.value = v;
+});
+
+// Envio do formulário
+const form = document.getElementById('authForm');
+const errorMessage = document.getElementById('errorMessage');
+const iviBtn = document.getElementById('iviBtn');
+
+form.addEventListener('submit', e=>{
+    e.preventDefault();
+    // Apenas exibe a mensagem de erro e anima o botão, sem interagir com o chat.
+    errorMessage.style.display = 'block';
+    iviBtn.classList.add('animated');
+});
+
+// Animação do botão quando a página carrega
+window.onload = function() {
+    iviBtn.classList.remove('animated'); // Remove a animação inicial se houver
+};
+</script>
+</body>
+</html>
